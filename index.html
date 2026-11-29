@@ -225,6 +225,20 @@ form.sub{display:grid;gap:14px}
 .donor{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:720px){.feat{grid-template-columns:minmax(0,1fr)}}
+/* featured project */
+.feat2{background:var(--bg)}
+.fgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
+.ftext{display:grid;gap:18px;justify-items:start}
+.flabel{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--mute)}
+.ftext h2{font-size:clamp(2.1rem,3.8vw,3.2rem);max-width:16ch}
+.ftext p{font-size:1.1rem;color:var(--mute);max-width:44ch}
+.ftext .donor2{font-size:.95rem}
+.ftext .donor2 b{color:var(--ink)}
+.ulink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--brand);padding-bottom:2px}
+.ulink:hover{color:var(--brand)}
+.fframe{background:var(--gold2);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,56px) 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px);overflow:hidden}
+.fframe img{display:block;width:108%;max-width:none;aspect-ratio:4/3;object-fit:cover;border-radius:18px 0 0 18px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+@media (max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}.fframe img{width:110%}}
 /* footer */
 footer{background:#0b1612;color:#fff}
 footer a{color:#cfdcd6;text-decoration:none}
@@ -409,17 +423,17 @@ footer address{font-style:normal;font-size:.85rem;color:#b9cbc3;line-height:1.7}
 </section>
 
 <!-- FEATURED PROJECT / CAMPAIGN (proposal: home must carry featured campaign + donor acknowledgement) -->
-<section class="band alt" id="featured" aria-labelledby="h-ft">
-  <div class="wrap feat">
-    <div>
-      <span class="pill">Current project</span>
-      <h2 id="h-ft" style="margin-top:14px">SWOCCHAR: strengthening DCF to lead change</h2>
-      <p style="margin-top:14px;font-size:1.1rem;max-width:56ch">Through SWOCCHAR, DCF is strengthening its institutional systems and public presence, including an accessible, gender-responsive website that persons with disabilities can use on their own terms.</p>
-      <div class="links" style="display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px"><a class="more" href="#">About the project</a><a class="more" href="#">Advocacy &amp; campaigns</a></div>
+<section class="band feat2" id="featured" aria-labelledby="h-ft">
+  <div class="wrap fgrid">
+    <div class="ftext">
+      <span class="flabel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Current project</span>
+      <h2 id="h-ft">SWOCCHAR: strengthening DCF to lead change.</h2>
+      <p>Through SWOCCHAR, DCF is strengthening its institutional systems and public presence, so persons with disabilities can find, use and share our work on their own terms.</p>
+      <p class="donor2">In partnership with <b>Save the Children International</b>, funded by the <b>Kingdom of the Netherlands</b>.</p>
+      <a class="ulink" href="#">About the project <span aria-hidden="true">›</span></a>
     </div>
-    <div class="donor">
-      <p style="font-weight:700">Donor acknowledgement</p>
-      <p>The SWOCCHAR Project is implemented in partnership with <b>Save the Children International</b> and funded by the <b>Kingdom of the Netherlands</b>.</p>
+    <div class="fframe">
+      <img src="img/swocchar.webp" alt="DCF team members and partners pose together in front of a painted mural during a SWOCCHAR project meeting." loading="lazy">
     </div>
   </div>
 </section>
