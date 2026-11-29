@@ -78,7 +78,7 @@ nav.main a:hover{background:var(--gold2)}
 .slide.on{opacity:1;visibility:visible}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform 7s linear}
 .slide.on img{transform:scale(1)}
-.slide::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(15deg,rgba(4,24,18,.88) 0%,rgba(4,24,18,.55) 38%,rgba(4,24,18,0) 70%)}
+.slide::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,24,18,.72) 0%,rgba(4,24,18,.38) 32%,rgba(4,24,18,0) 55%),linear-gradient(0deg,rgba(4,24,18,.45) 0%,rgba(4,24,18,0) 40%)}
 .slide .txt{padding:clamp(24px,4vw,56px);padding-bottom:clamp(28px,5vw,64px);max-width:760px}
 .slide h1,.slide h2{font-size:clamp(2.2rem,5.2vw,4rem);line-height:1.04;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .slide p{font-size:clamp(1.05rem,1.6vw,1.25rem);margin-top:16px;max-width:46ch}
@@ -98,7 +98,7 @@ nav.main a:hover{background:var(--gold2)}
 :root[data-contrast=high] .slide::before{background:rgba(0,0,0,.78)}
 :root[data-contrast=high] .bp{background:#ffd400;color:#000;border-color:#ffd400}
 @media (prefers-reduced-motion:reduce){.slide,.slide img{transition:none}.slide img{transform:none}}
-@media (max-width:600px){.stl{display:none}.stage{border-radius:14px;min-height:560px}.slide::before{background:linear-gradient(0deg,rgba(4,24,18,.92) 0%,rgba(4,24,18,.6) 50%,rgba(4,24,18,.1) 85%)}.hctl{top:16px;bottom:auto}}
+@media (max-width:600px){.stl{display:none}.stage{border-radius:14px;min-height:560px}.slide::before{background:linear-gradient(0deg,rgba(4,24,18,.85) 0%,rgba(4,24,18,.45) 42%,rgba(4,24,18,0) 70%)}.hctl{top:16px;bottom:auto}}
 /* dot strip divider */
 .strip{height:56px;background:var(--bg);overflow:hidden;position:relative}
 .strip i{position:absolute;inset:0;background-image:radial-gradient(circle,var(--gold) 5px,transparent 6px);background-size:28px 18px;mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);animation:slide 18s linear infinite}
