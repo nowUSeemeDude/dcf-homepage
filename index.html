@@ -133,9 +133,22 @@ nav.main a:hover{background:var(--gold2)}
 /* focus grid */
 .alt{background:var(--gold2)}
 .grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.area{background:var(--card);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line)}
-.area .ic{width:56px;height:56px;border-radius:14px;background:var(--gold);display:grid;place-items:center;color:var(--onGold)}
-.area p{color:var(--mute);flex:1}
+.area{position:relative;border-radius:12px;overflow:hidden;min-height:clamp(300px,26vw,380px);display:flex;align-items:flex-end;color:#fff;isolation:isolate;background:#0b2a22}
+.area img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.area::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(4,24,18,.9) 0%,rgba(4,24,18,.45) 40%,rgba(4,24,18,.05) 75%);transition:background .4s}
+.abody{padding:24px;width:100%}
+.area h3{color:#fff;font-size:1.3rem;line-height:1.2;transition:transform .4s}
+.amore{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.amore>div{overflow:hidden}
+.amore p{margin:10px 0 4px;color:#e2ece8;font-size:.95rem;opacity:0;transition:opacity .3s .05s}
+.area .more{color:#fff;opacity:0;transition:opacity .3s .1s}
+.area:hover .amore,.area:focus-within .amore{grid-template-rows:1fr}
+.area:hover .amore p,.area:focus-within .amore p,.area:hover .more,.area:focus-within .more{opacity:1}
+.area:hover img,.area:focus-within img{transform:scale(1.05)}
+.area:hover::before,.area:focus-within::before{background:linear-gradient(0deg,rgba(4,24,18,.94) 0%,rgba(4,24,18,.7) 55%,rgba(4,24,18,.2) 100%)}
+@media (hover:none){.amore{grid-template-rows:1fr}.amore p,.area .more{opacity:1}}
+@media (prefers-reduced-motion:reduce){.area img,.amore,.amore p,.area .more,.area::before{transition:none}}
+:root[data-contrast=high] .area::before{background:rgba(0,0,0,.8)}
 /* stories video cards */
 .vgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px}
 .vcard{position:relative;border-radius:20px;overflow:hidden;min-height:clamp(320px,34vw,460px);display:flex;align-items:flex-end;color:#fff;isolation:isolate;background:#0b2a22}
@@ -556,13 +569,13 @@ if(matchMedia("(prefers-reduced-motion: reduce)").matches)stop();else play();
 /* focus areas */
 const P='fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
 const areas=[
- {t:"Disability inclusion",s:"Making communities, services and local government accessible to everyone.",i:`<circle cx="16" cy="7" r="3" ${P}/><path d="M16 11v9M10 14h12M12 28l4-8 4 8" ${P}/>`},
- {t:"Inclusive education",s:"Helping children with disabilities enrol, learn and stay in mainstream schools.",i:`<path d="M4 12l12-6 12 6-12 6z M9 15v6c4 3 10 3 14 0v-6" ${P}/>`},
- {t:"Health & well-being",s:"Access to healthcare, assistive devices, rehabilitation and blood donation drives.",i:`<path d="M16 27s-11-6.5-11-14a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7.5-11 14-11 14z" ${P}/>`},
- {t:"Disaster risk reduction & climate",s:"Disability-inclusive DRR and climate adaptation so no one is left behind in a crisis.",i:`<path d="M6 18a7 7 0 0 1 13-5 5 5 0 1 1 3 9H9a4 4 0 0 1-3-4zM11 26l-1 3M17 26l-1 3" ${P}/>`},
- {t:"Livelihoods & economic empowerment",s:"Skills training, sewing machines, cash support and pathways to decent work.",i:`<rect x="5" y="11" width="22" height="15" rx="3" ${P}/><path d="M12 11V8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3" ${P}/>`},
- {t:"Braille Press",s:"Producing Braille textbooks and materials for students and adults who are blind.",i:`<g fill="currentColor"><circle cx="11" cy="8" r="3"/><circle cx="21" cy="8" r="3"/><circle cx="21" cy="16" r="3"/><circle cx="11" cy="24" r="3" opacity=".3"/><circle cx="21" cy="24" r="3" opacity=".3"/><circle cx="11" cy="16" r="3" opacity=".3"/></g>`}];
-$("#areas").innerHTML=areas.map(a=>`<article class="area"><div class="ic"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">${a.i}</svg></div><h3>${esc(a.t)}</h3><p>${esc(a.s)}</p><a class="more" href="#">Explore<span class="vh" style="position:absolute;left:-9999px"> ${esc(a.t)}</span></a></article>`).join("");
+ {t:"Disability inclusion",s:"Making communities, services and local government accessible to everyone.",img:"img/hero3.webp",pos:"40% 35%"},
+ {t:"Inclusive education",s:"Helping children with disabilities enrol, learn and stay in mainstream schools.",img:"img/hero2.webp",pos:"55% 30%"},
+ {t:"Health & well-being",s:"Access to healthcare, assistive devices, rehabilitation and blood donation drives.",img:"img/hero1.webp",pos:"45% 25%"},
+ {t:"Disaster risk reduction & climate",s:"Disability-inclusive DRR and climate adaptation so no one is left behind in a crisis.",img:"img/news-drr.webp",pos:"50% 40%"},
+ {t:"Livelihoods & economic empowerment",s:"Skills training, sewing machines, cash support and pathways to decent work.",img:"img/news-voc.webp",pos:"50% 50%"},
+ {t:"Braille Press",s:"Producing Braille textbooks and materials for students and adults who are blind.",img:"img/braille.svg",pos:"50% 50%"}];
+$("#areas").innerHTML=areas.map(a=>`<article class="area"><img src="${a.img}" alt="" loading="lazy" style="object-position:${a.pos}"><div class="abody"><h3>${esc(a.t)}</h3><div class="amore"><div><p>${esc(a.s)}</p><a class="more" href="#">Explore<span class="sr"> ${esc(a.t)}</span></a></div></div></div></article>`).join("");
 
 /* partners */
 const partners=[["Bangladesh Police","police"],["Supreme Court of Bangladesh","supreme-court"],["BRAC","brac"],["a2i","a2i"],["Bangladesh Judicial Service","bdj"],["UNDP","undp"]];
