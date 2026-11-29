@@ -55,7 +55,11 @@ p{margin:0}
 .abar button{background:none;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);color:inherit;font:inherit;min-height:34px;min-width:38px;border-radius:6px;cursor:pointer;padding:0 10px}
 .abar button[aria-pressed=true]{background:var(--acc);color:var(--onAcc);border-color:var(--acc)}
 .abar .grp{display:flex;gap:6px;align-items:center}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);transition:background .3s,box-shadow .3s,border-color .3s}
+header.top.glass{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom-color:color-mix(in srgb,var(--line) 60%,transparent);box-shadow:0 8px 24px rgba(4,24,18,.08)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.top.glass{background:color-mix(in srgb,var(--bg) 96%,transparent)}}
+:root[data-contrast=high] header.top.glass{background:#000;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.main.open{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 header.top .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;line-height:1.1}
 .logo small{display:block;font-weight:400;color:var(--mute);font-size:.8rem}
@@ -611,6 +615,9 @@ document.querySelectorAll("[data-fs]").forEach(b=>b.addEventListener("click",()=
 $("#hc").addEventListener("click",()=>setHc(root.dataset.contrast!=="high"));
 if(load("fs"))setFs(load("fs"));if(load("hc"))setHc(true);
 document.querySelectorAll(".abar [lang]").forEach(b=>b.addEventListener("click",()=>document.querySelectorAll(".abar [lang]").forEach(x=>x.setAttribute("aria-pressed",x===b))));
+
+/* glass header on scroll */
+{const hd=$("header.top");const upd=()=>hd.classList.toggle("glass",scrollY>60);addEventListener("scroll",upd,{passive:true});upd()}
 
 /* mobile menu */
 const mb=$("#menuBtn"),nav=$("#nav");
