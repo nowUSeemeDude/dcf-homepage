@@ -249,14 +249,14 @@ footer a:hover{color:#fff;text-decoration:underline}
 :root[data-contrast=high] .fcta h2 span{background:none;color:#ffd400}
 .fcta>.wrap>p{color:#b9cbc3;margin-top:16px}
 .fcta form{max-width:520px;margin:24px auto 0;gap:10px;justify-items:center}
-.pill{display:flex;gap:6px;width:100%;background:#16261f;border:1px solid #2b3f37;border-radius:12px;padding:6px}
-.pill input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:#fff;font:inherit;font-size:1rem;padding:0 12px}
-.pill input::placeholder{color:#8fa79d}
-.pill input:focus-visible{outline:2px solid var(--focus);border-radius:8px}
-.pill input[aria-invalid=true]{outline:2px solid #ff8a80;border-radius:8px}
-.pill button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px 0 16px;border:0;border-radius:8px;background:#fff;color:#10231d;font:700 1rem inherit;font-family:inherit;cursor:pointer}
-.pill button i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--acc);color:#10231d}
-.pill button:hover{background:var(--acc)}
+.epill{display:flex;gap:6px;width:100%;background:#16261f;border:1px solid #2b3f37;border-radius:12px;padding:6px}
+.epill input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:#fff;font:inherit;font-size:1rem;padding:0 12px}
+.epill input::placeholder{color:#8fa79d}
+.epill input:focus-visible{outline:2px solid var(--focus);border-radius:8px}
+.epill input[aria-invalid=true]{outline:2px solid #ff8a80;border-radius:8px}
+.epill button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px 0 16px;border:0;border-radius:8px;background:#fff;color:#10231d;font:700 1rem inherit;font-family:inherit;cursor:pointer}
+.epill button i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--acc);color:#10231d}
+.epill button:hover{background:var(--acc)}
 .fcta .chk{font-size:.85rem;color:#b9cbc3;text-align:left}
 .fcta .chk a{color:#fff;text-decoration:underline}
 .fcta .msg.ok{color:#7fe0c0}.fcta .msg.err{color:#ff8a80}
@@ -504,7 +504,7 @@ footer address{font-style:normal;font-size:.85rem;color:#b9cbc3;line-height:1.7}
       <p>Stories, project updates and event invitations, a few times a year.</p>
       <form class="sub" id="sub" novalidate>
         <label for="email" class="sr">Email address</label>
-        <div class="pill">
+        <div class="epill">
           <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email" aria-describedby="msg">
           <button type="submit">Subscribe <i aria-hidden="true">→</i></button>
         </div>
