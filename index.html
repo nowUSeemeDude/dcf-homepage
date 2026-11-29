@@ -127,12 +127,15 @@ nav.main a:hover{background:var(--gold2)}
 .split li{display:grid;grid-template-columns:28px 1fr;gap:12px}
 .split li svg{margin-top:3px}
 .split .links{display:flex;flex-wrap:wrap;gap:8px 28px}
-.panel{background:var(--leafBg);color:var(--onLeaf);border-radius:24px;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden}
-.panel blockquote{margin:0;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.35;font-weight:700;max-width:24ch;position:relative}
-.panel .who{display:flex;gap:14px;align-items:center;position:relative}
-.panel .av{width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--onAcc);display:grid;place-items:center;font-weight:700;flex:none}
-.panel .dots{position:absolute;right:-20px;top:-20px;width:240px;height:240px;opacity:.22}
+.panel{position:relative;border-radius:24px;overflow:hidden;min-height:clamp(440px,40vw,560px);display:flex;align-items:flex-end;color:#fff;isolation:isolate;background:var(--leafBg)}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:-2}
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(1,40,30,.94) 0%,rgba(1,40,30,.75) 32%,rgba(1,40,30,0) 62%)}
+.ptxt{padding:clamp(24px,3.5vw,40px);display:grid;gap:18px}
+.panel .pq{margin:0;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.3;font-weight:700;max-width:30ch}
+.panel .who{display:grid;gap:4px;border-left:3px solid var(--acc);padding-left:14px}
+.panel .who span{opacity:.9;font-size:.95rem;max-width:48ch}
 :root[data-contrast=high] .panel{border:2px solid #fff}
+:root[data-contrast=high] .panel::before{background:rgba(0,0,0,.8)}
 /* focus grid */
 .alt{background:var(--gold2)}
 .grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -317,10 +320,11 @@ footer a:hover{text-decoration:underline}
       </ul>
     </div>
     <aside class="panel" aria-label="About our founder">
-      <svg class="dots" viewBox="0 0 240 240" aria-hidden="true"><defs><pattern id="pd" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="5" fill="#fff"/></pattern></defs><rect width="240" height="240" fill="url(#pd)"/></svg>
-      <blockquote>Over 20 years, DCF has grown from one founder's conviction into a national voice for disability inclusion.</blockquote>
-      <div class="who"><div class="av" aria-hidden="true">NJ</div><div><b>Nasrin Jahan</b><br><span style="opacity:.85">Founder &amp; Executive Director. Visually impaired development professional and rights advocate with 21+ years of experience.</span></div></div>
-      <a class="more" href="#" style="color:#fff;position:relative">Read the founder's message</a>
+      <img src="img/founder.webp" alt="Nasrin Jahan, Founder and Executive Director of DCF, speaking into a microphone at a meeting." loading="lazy">
+      <div class="ptxt">
+        <p class="pq">Founded in 2005, DCF has grown from one woman's conviction into a national voice for disability inclusion.</p>
+        <div class="who"><b>Nasrin Jahan</b><span>Founder &amp; Executive Director. Visually impaired development professional and rights advocate with 21+ years of experience.</span></div>
+      </div>
     </aside>
   </div>
 </section>
