@@ -139,6 +139,24 @@ nav.main a:hover{background:var(--gold2)}
 .area{background:var(--bg);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line)}
 .area .ic{width:56px;height:56px;border-radius:14px;background:var(--gold);display:grid;place-items:center;color:var(--onGold)}
 .area p{color:var(--mute);flex:1}
+/* stories video cards */
+.stories{background:#f7f5f0}
+:root[data-theme=dark] .stories{background:#111a16}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .stories{background:#111a16}}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px}
+.vcard{position:relative;border-radius:14px;overflow:hidden;min-height:clamp(320px,34vw,460px);display:flex;align-items:flex-end;color:#fff;isolation:isolate;background:#0b2a22}
+.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.vcard:hover img{transform:scale(1.03)}
+.vcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(4,24,18,.82) 0%,rgba(4,24,18,.35) 45%,rgba(4,24,18,0) 70%)}
+.vtag{position:absolute;top:20px;left:24px;font-weight:700;font-size:.9rem;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px}
+.vtxt{padding:clamp(20px,3vw,32px);display:grid;gap:18px;justify-items:start}
+.vcard h3{font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.25;max-width:30ch;color:#fff}
+.vbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem}
+.vbtn:hover{background:#fff;color:#10231d}
+.vbtn span{font-size:.75rem}
+:root[data-contrast=high] .vcard::before{background:rgba(0,0,0,.75)}
+@media (prefers-reduced-motion:reduce){.vcard img{transition:none}}
+@media (max-width:720px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 /* partners logo carousel */
 .logos{background:#0d1c17;color:#fff}
 .logos .head p,.logos .note{color:#b9cbc3}
@@ -300,6 +318,35 @@ footer a:hover{text-decoration:underline}
       <a class="more" href="#">All projects</a>
     </div>
     <div class="grid6" id="areas"></div>
+  </div>
+</section>
+
+<!-- STORIES (video testimonial cards) -->
+<section class="band stories" aria-labelledby="h-st2">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 id="h-st2">Stories from our community</h2><p>Persons with disabilities and their families, in their own words.</p></div>
+      <a class="more" href="#">All stories</a>
+    </div>
+    <div class="vgrid">
+      <article class="vcard big">
+        <img src="img/hero2.webp" alt="" loading="lazy" style="object-position:55% 30%">
+        <span class="vtag">Inclusive education</span>
+        <div class="vtxt">
+          <h3>How inclusive play spaces help children with disabilities take part on equal terms</h3>
+          <a class="vbtn" href="#" aria-label="Watch video: How inclusive play spaces help children with disabilities take part on equal terms"><span aria-hidden="true">▶</span> Watch video</a>
+        </div>
+      </article>
+      <article class="vcard">
+        <img src="img/hero3.webp" alt="" loading="lazy" style="object-position:40% 35%">
+        <span class="vtag">Community inclusion</span>
+        <div class="vtxt">
+          <h3>Mobility support that keeps families connected to their community</h3>
+          <a class="vbtn" href="#" aria-label="Watch video: Mobility support that keeps families connected to their community"><span aria-hidden="true">▶</span> Watch video</a>
+        </div>
+      </article>
+    </div>
+    <p class="note">Sample stories and photos for the prototype; replace with DCF's own consented videos.</p>
   </div>
 </section>
 
