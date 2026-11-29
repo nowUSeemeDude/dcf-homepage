@@ -572,7 +572,7 @@ const areas=[
  {t:"Disability inclusion",s:"Making communities, services and local government accessible to everyone.",img:"img/hero3.webp",pos:"40% 35%"},
  {t:"Inclusive education",s:"Helping children with disabilities enrol, learn and stay in mainstream schools.",img:"img/hero2.webp",pos:"55% 30%"},
  {t:"Health & well-being",s:"Access to healthcare, assistive devices, rehabilitation and blood donation drives.",img:"img/hero1.webp",pos:"45% 25%"},
- {t:"Disaster risk reduction & climate",s:"Disability-inclusive DRR and climate adaptation so no one is left behind in a crisis.",img:"img/news-drr.webp",pos:"50% 40%"},
+ {t:"Disaster risk reduction & climate",s:"Disability-inclusive DRR and climate adaptation so no one is left behind in a crisis.",img:"img/climate.webp",pos:"50% 50%"},
  {t:"Livelihoods & economic empowerment",s:"Skills training, sewing machines, cash support and pathways to decent work.",img:"img/news-voc.webp",pos:"50% 50%"},
  {t:"Braille Press",s:"Producing Braille textbooks and materials for students and adults who are blind.",img:"img/braille.svg",pos:"50% 50%"}];
 $("#areas").innerHTML=areas.map(a=>`<article class="area"><img src="${a.img}" alt="" loading="lazy" style="object-position:${a.pos}"><div class="abody"><h3>${esc(a.t)}</h3><div class="amore"><div><p>${esc(a.s)}</p><a class="more" href="#">Explore<span class="sr"> ${esc(a.t)}</span></a></div></div></div></article>`).join("");
